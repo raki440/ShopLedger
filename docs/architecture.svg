@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">ShopLedger architecture</title>
+  <desc id="desc">Browser UI, Express routes, business logic, configuration, JSON storage, and the order placement sequence.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#087875"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#f4f8fb"/>
+  <g fill="#fff" stroke="#a5bacb">
+    <rect x="24" y="74" width="201" height="180" rx="10"/>
+    <rect x="246" y="74" width="186" height="180" rx="10"/>
+    <rect x="453" y="74" width="145" height="180" rx="10"/>
+    <rect x="619" y="74" width="317" height="180" rx="10"/>
+    <rect x="24" y="281" width="408" height="48" rx="10"/>
+    <rect x="453" y="281" width="483" height="48" rx="10"/>
+    <rect x="24" y="350" width="912" height="163" rx="10"/>
+  </g>
+  <g fill="none" stroke="#087875" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M225 155H246"/>
+    <path d="M432 155H453"/>
+    <path d="M598 155H619"/>
+    <path d="M339 281V254"/>
+    <path d="M778 254V281"/>
+  </g>
+  <g fill="#102c43" font-family="system-ui, sans-serif">
+    <text x="24" y="48" font-size="29" font-weight="700">ShopLedger architecture</text>
+    <g font-size="18" font-weight="700">
+      <text x="38" y="107">Browser UI</text>
+      <text x="260" y="107">server.js</text>
+      <text x="467" y="107">routes/</text>
+      <text x="633" y="107">lib/</text>
+      <text x="38" y="312">config.js</text>
+      <text x="467" y="312">data/db.json</text>
+      <text x="38" y="382">Place order</text>
+    </g>
+    <g font-family="monospace" font-size="13">
+      <text x="38" y="138">public/index.html</text>
+      <text x="38" y="161">public/js/app.js</text>
+      <text x="38" y="184">public/css/style.css</text>
+      <text x="260" y="138">Express</text>
+      <text x="260" y="161">/api</text>
+      <text x="260" y="184">/orders/:id/invoice</text>
+      <text x="467" y="138">products.js</text>
+      <text x="467" y="161">orders.js</text>
+      <text x="467" y="184">customers.js</text>
+      <text x="467" y="207">reports.js</text>
+      <text x="633" y="138">coupons.js</text>
+      <text x="633" y="161">dates.js</text>
+      <text x="633" y="184">inventory.js</text>
+      <text x="633" y="207">invoice.js</text>
+      <text x="633" y="230">ledger.js</text>
+      <text x="774" y="138">orders.js</text>
+      <text x="774" y="161">pricing.js</text>
+      <text x="774" y="184">reports.js</text>
+      <text x="774" y="207">store.js</text>
+      <text x="774" y="230">tax.js</text>
+      <text x="155" y="312">shop, tax and coupon settings</text>
+      <text x="627" y="312">store.read() / store.write()</text>
+      <text x="38" y="415">1. POST /api/orders → store.read() → inventory.find() → inventory.check()</text>
+      <text x="38" y="443">2. coupons.validate() when supplied → pricing.computeTotals() → ledger.chargeOrderToKhata() for Khata</text>
+      <text x="38" y="471">3. inventory.reserve() deducts stock → orders.add() → store.appendAudit() → store.write() → HTTP 201</text>
+    </g>
+  </g>
+</svg>
